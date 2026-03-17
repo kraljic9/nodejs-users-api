@@ -43,6 +43,17 @@ const server = createServer((req, res) => {
       res.write(JSON.stringify(newUser));
       res.end();
     });
+  } else if (
+    req.url.match(/\/api\/users\/([0-9]+)/) &&
+    req.method === "DELETE"
+  ) {
+    const id = req.url.split("/")[3];
+    users = users.filter((user) => user.id !== Number(id));
+
+    res.setHeader("content-type", "application/json");
+    res.statusCode = 205;
+    res.write(JSON.stringify(users));
+    res.end();
   } else {
     res.setHeader("content-type", "application/json");
     res.statusCode = 404;
