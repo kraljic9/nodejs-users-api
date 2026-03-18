@@ -1,5 +1,4 @@
 import http, { createServer } from "http";
-
 const PORT = process.env.PORT;
 let users = [
   { id: 1, name: "Jhon Doe" },
@@ -50,7 +49,7 @@ const server = createServer((req, res) => {
     users = users.filter((user) => user.id !== Number(id));
 
     res.setHeader("content-type", "application/json");
-    res.statusCode = 205;
+    res.statusCode = 204;
     res.write(JSON.stringify(users));
     res.end();
   } else if (req.url.match(/\/api\/users\/([0-9]+)/) && req.method === "PUT") {
@@ -59,8 +58,8 @@ const server = createServer((req, res) => {
     const user = users.find((user) => user.id === Number(id));
     res.setHeader("content-type", "application/json");
 
-    if (!users) {
-      res.write(JSON.parse({ message: "Error user not found" }));
+    if (!user) {
+      res.write(JSON.stringify({ message: "Error user not found" }));
       res.statusCode = 404;
       res.end();
     }
